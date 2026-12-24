@@ -1,0 +1,22 @@
+/* Boemi Florist design tokens. Custom theme: white gallery, pine, wine red. */
+@font-face{font-family:"Gowun Batang";font-weight:400;font-display:swap;src:url(fonts/gowun-batang-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Gowun Batang";font-weight:700;font-display:swap;src:url(fonts/gowun-batang-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Gowun Dodum";font-weight:400;font-display:swap;src:url(fonts/gowun-dodum-latin-400-normal.woff2) format("woff2")}
+:root{
+  --color-paper:oklch(100% 0 0);
+  --color-paper-2:oklch(96.5% .012 75);
+  --color-surface:oklch(99.2% .003 80);
+  --color-ink:oklch(23% .012 160);
+  --color-ink-2:oklch(47% .012 150);
+  --color-pine:oklch(37% .06 164);
+  --color-accent:oklch(43% .13 25);
+  --color-line:oklch(90% .008 80);
+  --color-focus:oklch(55% .17 250);
+  --font-display:"Gowun Batang",Georgia,serif;
+  --font-body:"Gowun Dodum",system-ui,sans-serif;
+  --space-xs:.5rem;--space-sm:.75rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--space-2xl:4rem;--space-3xl:6rem;
+  --text-sm:.9rem;--text-md:1.0625rem;--text-lg:1.35rem;--text-xl:clamp(1.8rem,3.5vw,2.6rem);--text-display:clamp(2.5rem,6.2vw,4.75rem);
+  --radius-sm:2px;--radius-md:4px;--radius-arch:2px;
+  --rule:1px solid var(--color-line);
+  --ease-out:cubic-bezier(.2,.7,.2,1);--dur:180ms;
+}
