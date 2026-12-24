@@ -64,8 +64,12 @@ if ('IntersectionObserver' in window) {
     e.target.classList.add('in');
     io.unobserve(e.target);
   }), { threshold: 0.12 });
-  document.querySelectorAll('.perks li, section h2, .card, .cats li, form, .steps li, details').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.perks li, section h2, .card, form, .steps li, details').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
+
+// Tombol WhatsApp melayang disembunyikan selama hero terlihat.
+const float = document.querySelector('.float');
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => float.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0.25 }).observe(slider);
 
 const header = document.querySelector('header');
 addEventListener('scroll', () => header.classList.toggle('is-stuck', scrollY > 40), { passive: true });
