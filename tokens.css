@@ -1,22 +1,25 @@
-/* Boemi Florist design tokens. Custom theme: white gallery, pine, wine red. */
-@font-face{font-family:"Gowun Batang";font-weight:400;font-display:swap;src:url(fonts/gowun-batang-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Gowun Batang";font-weight:700;font-display:swap;src:url(fonts/gowun-batang-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Gowun Dodum";font-weight:400;font-display:swap;src:url(fonts/gowun-dodum-latin-400-normal.woff2) format("woff2")}
+/* Boemi Florist design tokens: ivory, deep forest, champagne gold. */
+@font-face{font-family:"Cormorant";font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant";font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:300;font-display:swap;src:url(fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
 :root{
-  --color-paper:oklch(100% 0 0);
-  --color-paper-2:oklch(96.5% .012 75);
-  --color-surface:oklch(99.2% .003 80);
-  --color-ink:oklch(23% .012 160);
-  --color-ink-2:oklch(47% .012 150);
-  --color-pine:oklch(37% .06 164);
-  --color-accent:oklch(43% .13 25);
-  --color-line:oklch(90% .008 80);
-  --color-focus:oklch(55% .17 250);
-  --font-display:"Gowun Batang",Georgia,serif;
-  --font-body:"Gowun Dodum",system-ui,sans-serif;
-  --space-xs:.5rem;--space-sm:.75rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--space-2xl:4rem;--space-3xl:6rem;
-  --text-sm:.9rem;--text-md:1.0625rem;--text-lg:1.35rem;--text-xl:clamp(1.8rem,3.5vw,2.6rem);--text-display:clamp(2.5rem,6.2vw,4.75rem);
-  --radius-sm:2px;--radius-md:4px;--radius-arch:2px;
-  --rule:1px solid var(--color-line);
-  --ease-out:cubic-bezier(.2,.7,.2,1);--dur:180ms;
+  --color-paper:oklch(97.6% .009 85);
+  --color-paper-2:oklch(94.5% .015 80);
+  --color-surface:oklch(99% .006 85);
+  --color-ink:oklch(22% .022 165);
+  --color-ink-2:oklch(46% .018 140);
+  --color-pine:oklch(27% .042 165);
+  --color-wine:oklch(27% .07 18);
+  --color-night:oklch(22% .018 250);
+  --color-gold:oklch(79% .08 85);
+  --color-accent:oklch(50% .085 70);
+  --color-line:oklch(87% .022 82);
+  --color-focus:oklch(62% .16 250);
+  --font-display:"Cormorant",Georgia,serif;
+  --font-body:"Jost",system-ui,sans-serif;
+  --space-xs:.5rem;--space-sm:.75rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--space-2xl:4rem;--space-3xl:7.5rem;
+  --ease-out:cubic-bezier(.22,.61,.21,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:.35s;--dur-mid:.9s;--dur-slow:1.5s;
 }

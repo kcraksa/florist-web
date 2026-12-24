@@ -21,28 +21,51 @@ form.addEventListener('submit', e => {
 
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => document.querySelector(`[data-filter="${a.dataset.go}"]`).click()));
 
-// Slider hero: geser, panah, titik, dan putar otomatis.
-const track = document.querySelector('.track');
-const slides = [...track.children];
-const current = () => Math.round(track.scrollLeft / track.clientWidth);
-const go = i => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: 'smooth' });
+// Slider hero: crossfade, geser jari, garis indikator, putar otomatis.
+const slider = document.querySelector('.slider');
+const slides = [...slider.querySelectorAll('.slide')];
+let index = 0;
 const dots = slides.map((_, i) => {
   const d = document.createElement('button');
   d.type = 'button';
   d.setAttribute('aria-label', `Slide ${i + 1}`);
   d.addEventListener('click', () => go(i));
-  document.querySelector('.dots').append(d);
+  slider.querySelector('.dots').append(d);
   return d;
 });
-const mark = () => slides.forEach((s, i) => { dots[i].setAttribute('aria-current', i === current()); s.inert = i !== current(); });
-track.addEventListener('scroll', mark, { passive: true });
-document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => go(current() + Number(b.dataset.step))));
-mark();
+function go(i) {
+  index = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => { s.classList.toggle('is-active', n === index); s.inert = n !== index; });
+  dots.forEach((d, n) => d.setAttribute('aria-current', n === index));
+}
+go(0);
 
-const play = document.querySelector('.play');
-const slider = document.querySelector('.slider');
+let startX = null;
+slider.addEventListener('pointerdown', e => { startX = e.clientX; });
+slider.addEventListener('pointerup', e => {
+  if (startX !== null && Math.abs(e.clientX - startX) > 50) go(index + (e.clientX < startX ? 1 : -1));
+  startX = null;
+});
+
+const play = slider.querySelector('.play');
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const label = () => { play.textContent = paused ? '▶' : '❚❚'; play.setAttribute('aria-label', paused ? 'Putar slider' : 'Jeda slider'); };
+let timer;
+const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!paused && !document.hidden && !slider.querySelector('.slide :focus-visible')) go(index + 1); }, 6500); };
 play.addEventListener('click', () => { paused = !paused; label(); });
+slider.addEventListener('click', schedule);
 label();
-setInterval(() => { if (!paused && !slider.querySelector('.track:hover, .track :focus') && !document.hidden) go(current() + 1); }, 5000);
+schedule();
+
+// Konten muncul halus saat digulir.
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach((e, n) => {
+    e.target.style.transitionDelay = `${n * 90}ms`;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.perks li, section h2, .card, .cats li, form, .steps li, details').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
+const header = document.querySelector('header');
+addEventListener('scroll', () => header.classList.toggle('is-stuck', scrollY > 40), { passive: true });
